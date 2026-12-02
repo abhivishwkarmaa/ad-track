@@ -88,7 +88,8 @@ const AVAILABLE_DIMENSIONS = [
     { id: 'rcid', label: 'RCID' },
     { id: 'referer', label: 'Referer' },
     { id: 'x_forwarded_for', label: 'X-Forwarded-For' },
-    { id: 'authorization_token', label: 'Auth Token' }
+    { id: 'authorization_token', label: 'Auth Token' },
+    { id: 'source', label: 'Source' }
 ];
 
 const AVAILABLE_METRICS = [
@@ -512,6 +513,7 @@ function DetailedReports() {
             { id: 'ip', label: 'IP' },
             { id: 'referer', label: 'Referer' },
             { id: 'x_forwarded_for', label: 'X-Forwarded-For' },
+            { id: 'source', label: 'Source' },
             { id: 'country', label: 'Country' },
             { id: 'device_type', label: 'Device' },
             { id: 'timestamp', label: 'Date' },

@@ -312,7 +312,8 @@ export class ReportService {
         'rcid': 'c.rcid',
         'referer': 'c.referrer as referer',
         'x_forwarded_for': 'c.x_forwarded_for as x_forwarded_for',
-        'authorization_token': 'c.authorization_token as authorization_token'
+        'authorization_token': 'c.authorization_token as authorization_token',
+        'source': "CASE WHEN c.extra_params IS NOT NULL AND JSON_VALID(c.extra_params) THEN NULLIF(NULLIF(JSON_UNQUOTE(JSON_EXTRACT(c.extra_params, '$.source')), 'null'), '') ELSE NULL END as source"
       };
 
       // Safe column selector
@@ -1501,6 +1502,7 @@ export class ReportService {
           c.user_agent,
           c.referrer as referer,
           c.authorization_token as authorization_token,
+          CASE WHEN c.extra_params IS NOT NULL AND JSON_VALID(c.extra_params) THEN NULLIF(NULLIF(JSON_UNQUOTE(JSON_EXTRACT(c.extra_params, '$.source')), 'null'), '') ELSE NULL END as source,
           c.country,
           c.region,
           c.city,
