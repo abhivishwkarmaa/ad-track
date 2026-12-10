@@ -149,7 +149,7 @@ function NewTenant() {
                     </div>
 
                     <div className="tenant-form-group">
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                        <label className="tenant-check-row">
                             <input
                                 type="checkbox"
                                 name="publisher_login_enabled"
@@ -160,26 +160,30 @@ function NewTenant() {
                                 }))}
                                 disabled={loading}
                             />
-                            Allow publisher login
+                            <span className="tenant-check-copy">
+                                <span>Allow publisher login</span>
+                                <span className="help-text">
+                                    When off, the Publisher tab is hidden on this tenant subdomain and publisher login is blocked. Tenant admin login stays available.
+                                </span>
+                            </span>
                         </label>
-                        <div className="help-text">
-                            When off, the Publisher tab is hidden on this tenant subdomain and publisher login is blocked. Tenant admin login stays available.
-                        </div>
                     </div>
 
                     <div className="tenant-form-group">
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                        <label className="tenant-check-row">
                             <input
                                 type="checkbox"
                                 checked={createAdmin}
                                 onChange={(e) => setCreateAdmin(e.target.checked)}
                                 disabled={loading}
                             />
-                            Create Tenant Admin User
+                            <span className="tenant-check-copy">
+                                <span>Create Tenant Admin User</span>
+                                <span className="help-text">
+                                    If checked, a tenant admin user will be created automatically.
+                                </span>
+                            </span>
                         </label>
-                        <div className="help-text">
-                            If checked, a tenant admin user will be created automatically.
-                        </div>
                     </div>
 
                     {createAdmin && (

@@ -204,7 +204,7 @@ function EditTenant() {
                     </div>
 
                     <div className="tenant-form-group">
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                        <label className="tenant-check-row">
                             <input
                                 type="checkbox"
                                 name="publisher_login_enabled"
@@ -215,11 +215,13 @@ function EditTenant() {
                                 }))}
                                 disabled={saving}
                             />
-                            Allow publisher login
+                            <span className="tenant-check-copy">
+                                <span>Allow publisher login</span>
+                                <span className="help-text">
+                                    When off, publishers cannot sign in on this tenant subdomain. Tenant admin login stays available.
+                                </span>
+                            </span>
                         </label>
-                        <div className="help-text">
-                            When off, publishers cannot sign in on this tenant subdomain. Tenant admin login stays available.
-                        </div>
                     </div>
 
                     <div className="tenant-form-actions">
