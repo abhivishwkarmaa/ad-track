@@ -61,6 +61,7 @@ module.exports = {
       script: 'stats-worker.js',
       instances: 1,
       exec_mode: 'fork',
+      node_args: '--max-old-space-size=450',
 
       env: {
         NODE_ENV: 'production',
@@ -71,7 +72,7 @@ module.exports = {
         PROCESS_TYPE: 'worker'
       },
 
-      max_memory_restart: '300M',
+      max_memory_restart: '600M',
       max_restarts: 5,
       min_uptime: '30s',
 
