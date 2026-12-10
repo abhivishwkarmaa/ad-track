@@ -6,11 +6,12 @@ import SubscriptionExpiryModal from './SubscriptionExpiryModal';
 import { useAuth } from '../../context/AuthContext';
 import { subscriptionAPI } from '../../services/api';
 import { formatDateTimeIST } from '../../utils/dateTime';
-import { isSubscriptionExpired } from '../../utils/subscription';
+import { isSubscriptionExpired, isSubscriptionExpiredMoreThanDays } from '../../utils/subscription';
 import './Layout.css';
 
 const EXPIRED_MODAL_REPEAT_INTERVAL_MS = 30 * 60 * 1000;
 const EXPIRED_MODAL_LAST_SHOWN_AT_KEY = 'expired_modal_last_shown_at';
+const EXPIRED_MODAL_LOCK_AFTER_DAYS = 2;
 
 const getExpiredModalLastShownAt = () => {
     const rawValue = localStorage.getItem(EXPIRED_MODAL_LAST_SHOWN_AT_KEY);
@@ -95,7 +96,13 @@ function Layout() {
         return `Subscription expires in ${remaining} (IST ${endDateIst})`;
     };
 
+    const expiryDismissLocked = isExpired && isSubscriptionExpiredMoreThanDays(
+        subscriptionStatus?.tenant,
+        EXPIRED_MODAL_LOCK_AFTER_DAYS
+    );
+
     const handleCloseExpiryModal = () => {
+        if (expiryDismissLocked) return;
         setShowExpiryModal(false);
     };
 
@@ -230,8 +237,9 @@ function Layout() {
                 </div>
             </div>
             <SubscriptionExpiryModal
-                open={isExpired && showExpiryModal}
+                open={isExpired && (expiryDismissLocked || showExpiryModal)}
                 onClose={handleCloseExpiryModal}
+                dismissible={!expiryDismissLocked}
             />
         </>
     );

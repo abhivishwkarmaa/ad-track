@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import './SubscriptionExpiryModal.css';
 
-function SubscriptionExpiryModal({ open, onClose }) {
+function SubscriptionExpiryModal({ open, onClose, dismissible = true }) {
     const [secondsRemaining, setSecondsRemaining] = useState(10);
 
     useEffect(() => {
-        if (!open) return undefined;
+        if (!open || !dismissible) return undefined;
 
         setSecondsRemaining(10);
 
@@ -20,7 +20,7 @@ function SubscriptionExpiryModal({ open, onClose }) {
         }, 1000);
 
         return () => clearInterval(intervalId);
-    }, [open]);
+    }, [open, dismissible]);
 
     if (!open) return null;
 
@@ -31,16 +31,18 @@ function SubscriptionExpiryModal({ open, onClose }) {
                 <p>
                     Your trial or subscription period has ended. Please renew your plan to avoid service interruption.
                 </p>
-                <div className="subscription-expiry-modal-actions">
-                    <button
-                        type="button"
-                        className="subscription-expiry-modal-ok"
-                        onClick={onClose}
-                        disabled={secondsRemaining > 0}
-                    >
-                        {secondsRemaining > 0 ? `Wait for ${secondsRemaining} seconds` : 'OK'}
-                    </button>
-                </div>
+                {dismissible && (
+                    <div className="subscription-expiry-modal-actions">
+                        <button
+                            type="button"
+                            className="subscription-expiry-modal-ok"
+                            onClick={onClose}
+                            disabled={secondsRemaining > 0}
+                        >
+                            {secondsRemaining > 0 ? `Wait for ${secondsRemaining} seconds` : 'OK'}
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     );
