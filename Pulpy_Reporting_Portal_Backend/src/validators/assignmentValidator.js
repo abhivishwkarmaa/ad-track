@@ -41,10 +41,10 @@ const publisherAssignmentSchema = Joi.object({
   capping_conversions: cappingSchema.allow(null).optional(),
 
   // Unified Capping
-  capping_type: Joi.string().valid('none', 'budget', 'conversion').default('none').optional(),
+  capping_type: Joi.string().valid('none', 'budget', 'conversion').optional(),
   capping_duration: Joi.string().valid('daily', 'weekly', 'monthly').allow(null).optional(),
   capping_amount: Joi.number().min(0).allow(null).optional(),
-  capping_action: Joi.string().valid('stop', 'reject', 'fallback').default('stop').optional(),
+  capping_action: Joi.string().valid('stop', 'reject', 'fallback').optional(),
   fallback_type: Joi.string().valid('offer', 'custom').allow(null).optional(),
   fallback_url: Joi.string().allow('', null).optional(),
   fallback_offer_id: Joi.number().integer().positive().allow(null).optional(),
@@ -85,10 +85,10 @@ export const updateAssignmentSchema = Joi.object({
   capping_conversions: cappingSchema.allow(null).optional(),
 
   // Unified Capping
-  capping_type: Joi.string().valid('none', 'budget', 'conversion').default('none').optional(),
+  capping_type: Joi.string().valid('none', 'budget', 'conversion').optional(),
   capping_duration: Joi.string().valid('daily', 'weekly', 'monthly').allow(null).optional(),
   capping_amount: Joi.number().min(0).allow(null).optional(),
-  capping_action: Joi.string().valid('stop', 'reject', 'fallback').default('stop').optional(),
+  capping_action: Joi.string().valid('stop', 'reject', 'fallback').optional(),
   fallback_type: Joi.string().valid('offer', 'custom').allow(null).optional(),
   fallback_url: Joi.string().allow('', null).optional(),
   fallback_offer_id: Joi.number().integer().positive().allow(null).optional(),

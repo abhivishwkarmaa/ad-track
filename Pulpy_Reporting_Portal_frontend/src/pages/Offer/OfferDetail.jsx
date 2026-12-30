@@ -238,26 +238,43 @@ function OfferDetail() {
             return undefined;
         }
 
-        const initialAssignments = assignmentRows.map((assignment) => ({
-            offer_id: assignment.offer_id?.toString() || '',
-            publisher_id: assignment.publisher_id,
-            publisher_email: assignment.publisher_email,
-            publisher_first_name: assignment.publisher_first_name || '',
-            publisher_company: assignment.publisher_company || '',
-            payout_override: assignment.payout_override ?? null,
-            conversion_approval_percentage: assignment.conversion_approval_percentage || '',
-            capping_type: assignment.capping_type || 'none',
-            capping_duration: assignment.capping_duration || 'daily',
-            capping_amount: assignment.capping_amount || '',
-            capping_action: assignment.capping_action || 'stop',
-            callback_url: assignment.callback_url || '',
-            offer_url: assignment.destination_url || assignment.offer_url || '',
-            notes: assignment.notes || '',
-            status: assignment.status || 'active',
-            assignment_id: assignment.id,
-            tracking_url: '',
-            selectedTokens: [],
-        }));
+        const initialAssignments = assignmentRows.map((assignment) => {
+            const legacyType = assignment.capping_conversions
+                ? 'conversion'
+                : (assignment.capping_budget ? 'budget' : 'none');
+            const cappingType = assignment.capping_type && assignment.capping_type !== 'none'
+                ? assignment.capping_type
+                : legacyType;
+            const cappingAmount = assignment.capping_amount
+                ?? assignment.capping_conversions?.amount
+                ?? assignment.capping_budget?.amount
+                ?? '';
+            const cappingDuration = assignment.capping_duration
+                || assignment.capping_conversions?.duration
+                || assignment.capping_budget?.duration
+                || 'daily';
+
+            return {
+                offer_id: assignment.offer_id?.toString() || '',
+                publisher_id: assignment.publisher_id,
+                publisher_email: assignment.publisher_email,
+                publisher_first_name: assignment.publisher_first_name || '',
+                publisher_company: assignment.publisher_company || '',
+                payout_override: assignment.payout_override ?? null,
+                conversion_approval_percentage: assignment.conversion_approval_percentage || '',
+                capping_type: cappingType,
+                capping_duration: cappingDuration,
+                capping_amount: cappingType !== 'none' ? cappingAmount : '',
+                capping_action: assignment.capping_action || 'stop',
+                callback_url: assignment.callback_url || '',
+                offer_url: assignment.destination_url || assignment.offer_url || '',
+                notes: assignment.notes || '',
+                status: assignment.status || 'active',
+                assignment_id: assignment.id,
+                tracking_url: '',
+                selectedTokens: [],
+            };
+        });
 
         setPublisherAssignments(initialAssignments);
     }, [id, assignmentRows]);
@@ -1364,7 +1381,7 @@ function OfferDetail() {
                                             conversion_approval_percentage: assignment.conversion_approval_percentage ? parseFloat(assignment.conversion_approval_percentage) : null,
                                             capping_type: assignment.capping_type,
                                             capping_duration: assignment.capping_duration,
-                                            capping_amount: assignment.capping_amount !== '' && assignment.capping_amount != null
+                                            capping_amount: assignment.capping_type !== 'none' && assignment.capping_amount !== '' && assignment.capping_amount != null
                                                 ? parseFloat(assignment.capping_amount)
                                                 : null,
                                             capping_action: assignment.capping_action,

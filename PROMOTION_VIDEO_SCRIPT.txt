@@ -1,0 +1,378 @@
+TRACK MYADS
+PROMOTION VIDEO SCRIPT
+============================================================
+
+Product: Track MyAds
+Type: Private ad-network / affiliate tracking SaaS
+Audience: Agencies, ad networks, media buyers, performance teams
+Video length:
+  - Main film: 75 to 90 seconds
+  - Short cut: 30 seconds
+  - Optional longer cut: 2 minutes
+
+NOTE FOR PRODUCTION
+Subscription plan cards are part of this script because plans will be added.
+If the video is shot before billing goes live, use mock plan screens for those scenes.
+Do not show Razorpay checkout as live until payment is actually enabled.
+
+Brand line:
+Track MyAds. Your private ad network. Fully under your control.
+
+
+============================================================
+1) MAIN FILM — 75 TO 90 SECONDS
+============================================================
+
+SCENE 1 | 0:00–0:06
+Visual: Fast cuts of ads, mobile traffic, dashboards, money numbers moving.
+On-screen text: Running traffic is easy. Controlling it is not.
+Voiceover:
+If you run an a gency or ad network, you already know the problem.
+Clicks come in. Conversions come in. But control slips away.
+
+SCENE 2 | 0:06–0:14
+Visual: Spreadsheet chaos, missed postbacks, publisher asking for payout, unclear profit.
+On-screen text: Missed tracking. Messy payouts. Zero visibility.
+Voiceover:
+Wrong geo. Bad traffic. Late postbacks. Manual reports.
+By the time you find the leak, the budget is already gone.
+
+SCENE 3 | 0:14–0:22
+Visual: Track MyAds logo. Clean login. Dashboard opens.
+On-screen text: Track MyAds
+Private Ad Network Command Center
+Voiceover:
+Track MyAds gives you a private command center for your entire network.
+Your brand. Your domain. Your advertisers. Your publishers. Your rules.
+
+SCENE 4 | 0:22–0:34
+Visual: Create advertiser → create offer → set targeting and caps → assign publisher → copy tracking link.
+On-screen text:
+Advertisers. Offers. Publishers. Assignments.
+Voiceover:
+Onboard advertisers. Build offers with revenue and payout.
+Target by country, device, OS, browser, and carrier.
+Set daily caps. Then assign each offer only to the publishers you choose.
+This is a private network. Not an open marketplace.
+
+SCENE 5 | 0:34–0:46
+Visual: Click animation. User hits tracking link. Instant redirect. Postback arrives. Conversion appears in live logs.
+On-screen text:
+Click. Redirect. Postback. Conversion.
+Server-to-server tracking.
+Voiceover:
+Every click is tracked in real time.
+The user is redirected instantly.
+When the advertiser fires a server-to-server postback, the conversion is recorded, validated, and pushed to your dashboard.
+
+SCENE 6 | 0:46–0:56
+Visual: Offer hits cap. Traffic auto-goes to fallback offer. Profit number stays alive.
+On-screen text:
+Cap reached? Traffic still monetized.
+Smart fallback.
+Voiceover:
+If an offer is paused, capped, or the traffic does not match your targeting, Track MyAds can send that user to a fallback offer.
+Rejected traffic does not have to become wasted traffic.
+
+SCENE 7 | 0:56–1:08
+Visual: Dashboard KPIs: clicks, conversions, revenue, payout, profit. Then reports by offer, publisher, country, device. Live logs scrolling.
+On-screen text:
+Clicks. Conversions. Revenue. Payout. Profit.
+Live.
+Voiceover:
+See clicks, conversions, revenue, payout, and profit as they happen.
+Break reports down by date, offer, publisher, country, and device.
+Watch live logs when you need the raw truth.
+
+SCENE 8 | 1:08–1:18
+Visual: Publisher portal login. Publisher sees assigned offers and stats. Admin toggles publisher login.
+On-screen text:
+Optional publisher login.
+You decide who gets access.
+Voiceover:
+Give selected publishers their own login, or keep the network fully admin-controlled.
+You stay in charge of access.
+
+SCENE 9 | 1:18–1:32
+Visual: Pricing cards slide in: Beginner, Core, Expand, Custom.
+On-screen text:
+Start with the plan that fits your volume.
+Voiceover:
+Choose a monthly plan based on your conversion volume.
+Track usage as you grow.
+Need a custom setup? Talk to us.
+Selected partners can also be managed directly by our team.
+
+PLAN CARD TEXT FOR THIS SCENE
+Use these as placeholders. Replace prices and limits with final numbers before publishing.
+
+Beginner
+For small agencies and networks starting out.
+Limited campaigns. Core tracking.
+Example: 4,000 conversions / month
+
+Core
+Most Popular
+For growing networks that need more volume and daily control.
+Example: 15,000 conversions / month
+
+Expand
+For medium networks managing several campaigns.
+Advanced tracking, targeting, and support.
+Example: 35,000 conversions / month
+
+Custom
+For large networks that need a tailored setup.
+Custom limits. Custom billing. Dedicated support.
+Button: Schedule a Call
+
+SCENE 10 | 1:32–1:40
+Visual: Logo. Dashboard. CTA button.
+On-screen text:
+Track MyAds
+Start your network.
+Book a demo.
+Voiceover:
+Stop guessing. Start controlling.
+Track MyAds. Your private ad network, fully under your control.
+
+
+FULL VOICEOVER — ENGLISH
+------------------------------------------------------------
+If you run an agency or ad network, you already know the problem.
+Clicks come in. Conversions come in. But control slips away.
+Wrong geo. Bad traffic. Late postbacks. Manual reports.
+By the time you find the leak, the budget is already gone.
+
+Track MyAds gives you a private command center for your entire network.
+Your brand. Your domain. Your advertisers. Your publishers. Your rules.
+
+Onboard advertisers. Build offers with revenue and payout.
+Target by country, device, OS, browser, and carrier.
+Set daily caps. Then assign each offer only to the publishers you choose.
+This is a private network. Not an open marketplace.
+
+Every click is tracked in real time.
+The user is redirected instantly.
+When the advertiser fires a server-to-server postback, the conversion is recorded, validated, and pushed to your dashboard.
+
+If an offer is paused, capped, or the traffic does not match your targeting, Track MyAds can send that user to a fallback offer.
+Rejected traffic does not have to become wasted traffic.
+
+See clicks, conversions, revenue, payout, and profit as they happen.
+Break reports down by date, offer, publisher, country, and device.
+Watch live logs when you need the raw truth.
+
+Give selected publishers their own login, or keep the network fully admin-controlled.
+You stay in charge of access.
+
+Choose a monthly plan based on your conversion volume.
+Track usage as you grow.
+Need a custom setup? Talk to us.
+
+Stop guessing. Start controlling.
+Track MyAds. Your private ad network, fully under your control.
+
+
+FULL VOICEOVER — HINDI
+------------------------------------------------------------
+Agar aap agency ya ad network chalate ho, to problem aap jaante ho.
+Clicks aate hain. Conversions aate hain. Lekin control haath se nikal jaata hai.
+Galat geo. Kharab traffic. Late postback. Manual reports.
+Jab tak leak pakadte ho, budget nikal chuka hota hai.
+
+Track MyAds aapko poore network ka private command center deta hai.
+Aapka brand. Aapka domain. Aapke advertisers. Aapke publishers. Aapke rules.
+
+Advertiser add karo. Revenue aur payout ke saath offer banao.
+Country, device, OS, browser aur carrier se targeting lagao.
+Daily caps set karo. Phir har offer sirf un publishers ko do, jinhe aap choose karte ho.
+Yeh private network hai. Open marketplace nahi.
+
+Har click real time mein track hota hai.
+User turant redirect hota hai.
+Advertiser jab server-to-server postback bhejta hai, conversion record hota hai, validate hota hai, aur dashboard pe aa jaata hai.
+
+Agar offer pause hai, cap full hai, ya traffic targeting se match nahi karta, Track MyAds us user ko fallback offer pe bhej sakta hai.
+Reject hua traffic waste nahi hona chahiye.
+
+Clicks, conversions, revenue, payout aur profit live dekho.
+Reports ko date, offer, publisher, country aur device se todo.
+Jab raw data chahiye, live logs kholo.
+
+Selected publishers ko unka login do, ya network poori tarah admin control mein rakho.
+Access aapke haath mein rehta hai.
+
+Apne conversion volume ke hisaab se monthly plan choose karo.
+Jaise-jaise grow karo, usage track karo.
+Custom setup chahiye? Humse baat karo.
+
+Guess karna band karo. Control shuru karo.
+Track MyAds. Aapka private ad network. Poori tarah aapke control mein.
+
+
+============================================================
+2) SHORT CUT — 30 SECONDS
+============================================================
+
+Visual order:
+1. Problem: messy tracking
+2. Logo + dashboard
+3. Offer + targeting + assignment
+4. Click to conversion
+5. Live profit dashboard
+6. Plan cards
+7. CTA
+
+On-screen text sequence:
+Running ads is easy. Controlling them is not.
+Track MyAds
+Private network. Full control.
+Assign offers only to your publishers.
+Track every click and conversion.
+See profit live.
+Choose your plan.
+Start now.
+
+Voiceover — English:
+Running an ad network without control is expensive.
+Track MyAds gives you a private command center.
+Create offers. Assign publishers. Track every click and conversion.
+See revenue, payout, and profit live.
+Choose a plan and launch your network.
+Track MyAds. Your traffic. Your rules.
+
+Voiceover — Hindi:
+Bina control ke ad network chalana mehenga padta hai.
+Track MyAds aapko private command center deta hai.
+Offer banao. Publisher assign karo. Har click aur conversion track karo.
+Revenue, payout aur profit live dekho.
+Plan choose karo aur network launch karo.
+Track MyAds. Aapka traffic. Aapke rules.
+
+
+============================================================
+3) LONGER CUT — 2 MINUTES
+============================================================
+
+Use the main 90-second film, and insert these extra beats:
+
+EXTRA A | After offer creation
+Visual: Targeting screen. Country allow/block. Android only. Cap 50 conversions/day.
+On-screen text: Target the traffic that actually converts.
+Voiceover:
+Accept only the traffic you want.
+Block the rest before it burns budget.
+
+EXTRA B | After conversion
+Visual: Conversion statuses. Approved conversion fires publisher postback.
+On-screen text: Publisher postback only when approved.
+Voiceover:
+Publisher postback goes out only when the conversion is approved.
+Your payouts stay clean.
+
+EXTRA C | Multi-event campaign
+Visual: Funnel: install → registration → first deposit. Only primary event becomes conversion.
+On-screen text: Track the full funnel. Bill the real goal.
+Voiceover:
+Track every step of the funnel.
+Install. Registration. Deposit.
+Only the primary goal becomes a billable conversion.
+
+EXTRA D | Test postback + live logs
+Visual: Test postback tool, then live log confirming the hit.
+On-screen text: Test before you scale.
+Voiceover:
+Test the postback before you send traffic.
+Then watch every hit in live logs.
+
+EXTRA E | Trial + plans
+Visual: 10-day trial, then plan cards.
+On-screen text: Start with a trial. Scale with a plan.
+Voiceover:
+Start with a trial.
+When you are ready, pick a monthly plan and keep growing.
+
+
+============================================================
+4) SHOT LIST FOR EDITOR
+============================================================
+
+Must-have product shots:
+- Login screen with Track MyAds logo
+- Main dashboard with clicks, conversions, revenue, payout, profit
+- Advertiser create screen
+- Offer create screen with targeting and caps
+- Publisher list
+- Assignment screen with tracking link
+- Live logs
+- Reports page
+- Publisher portal, if showing optional publisher login
+- Pricing cards: Beginner, Core, Expand, Custom
+
+B-roll:
+- Mobile user tapping an ad
+- Fast redirect
+- Network operator looking at laptop
+- Team reviewing campaign numbers
+
+Music:
+- Start tense and low
+- Lift when logo appears
+- Keep confident and clean till CTA
+
+End card:
+Track MyAds
+Private Ad Network Command Center
+CTA: Start Trial  |  Book a Demo  |  View Plans
+Website / WhatsApp / email: [ADD FINAL CONTACT]
+
+
+============================================================
+5) CAPTIONS / ON-SCREEN LINES
+============================================================
+
+Running traffic is easy. Controlling it is not.
+Your private ad network.
+Assign offers only to chosen publishers.
+Track every click.
+Record every conversion.
+See profit live.
+Fallback wasted traffic.
+Choose your plan.
+Track MyAds. Your rules.
+
+
+============================================================
+6) CTA OPTIONS
+============================================================
+
+Primary CTA:
+Start your free trial
+
+Secondary CTA:
+Book a demo
+
+Custom CTA:
+Talk to us for a custom plan
+
+Closing line options:
+1. Track MyAds. Your private ad network, fully under your control.
+2. Track every click. Trust every conversion. Know every rupee.
+3. Your network. Your publishers. Your profit.
+
+
+============================================================
+7) WHAT THIS VIDEO SHOULD NOT CLAIM YET
+============================================================
+
+Until billing is live, do not say:
+- Pay now with Razorpay
+- Instant online plan activation
+- Automatic overage billing
+
+Safe line until then:
+Choose a plan. Our team will activate your account.
+
+After billing is live, replace that line with:
+Choose a plan. Pay online. Start tracking.

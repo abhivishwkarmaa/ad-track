@@ -734,6 +734,8 @@ class OfferService {
       let query = `SELECT 
                 po.id, po.publisher_id AS internal_publisher_id, po.offer_id AS internal_offer_id,
                 po.tenant_id, po.payout_override, po.cap_override, po.conversion_approval_percentage,
+                po.capping_type, po.capping_duration, po.capping_action,
+                po.fallback_type, po.fallback_url, po.fallback_offer_id,
                 po.capping_budget_duration, po.capping_budget_amount, po.capping_conversions_duration,
                 po.capping_conversions_amount, po.callback_url, po.destination_url, po.status,
                 po.assigned_at, po.updated_at, po.notes, po.public_assignment_id,
@@ -772,6 +774,23 @@ class OfferService {
         payout_override: assignment.payout_override,
         cap_override: assignment.cap_override,
         conversion_approval_percentage: assignment.conversion_approval_percentage,
+        capping_type: assignment.capping_type || (
+          assignment.capping_budget_duration ? 'budget'
+            : (assignment.capping_conversions_duration ? 'conversion' : null)
+        ),
+        capping_duration: assignment.capping_duration
+          || assignment.capping_budget_duration
+          || assignment.capping_conversions_duration
+          || null,
+        capping_action: assignment.capping_action || 'stop',
+        fallback_type: assignment.fallback_type,
+        fallback_url: assignment.fallback_url,
+        fallback_offer_id: assignment.fallback_offer_id,
+        capping_amount: (assignment.capping_type === 'budget' || (!assignment.capping_type && assignment.capping_budget_duration))
+          ? assignment.capping_budget_amount
+          : ((assignment.capping_type === 'conversion' || (!assignment.capping_type && assignment.capping_conversions_duration))
+            ? assignment.capping_conversions_amount
+            : null),
         capping_budget: assignment.capping_budget_duration ? {
           duration: assignment.capping_budget_duration,
           amount: assignment.capping_budget_amount,

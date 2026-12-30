@@ -65,6 +65,17 @@ export class AssignmentService {
         const destinationUrl = pubData.destination_url || pubData.offer_url || null; // Support legacy field name
         const callbackUrl = pubData.callback_url || null; // Store only if explicitly provided (override)
 
+        const [existingRows] = await pool.query(
+          `SELECT id FROM publisher_offers
+           WHERE publisher_id = ? AND offer_id = ? AND tenant_id = ?
+           LIMIT 1`,
+          [publisher.id, offer.id, tenantId]
+        );
+        const existingAssignment = Array.isArray(existingRows) ? existingRows[0] : existingRows;
+        const cappingProvided = pubData.capping_type !== undefined
+          || pubData.capping_budget !== undefined
+          || pubData.capping_conversions !== undefined;
+
         // Prepare capping data
         // Convert 'none' to null for DB enum compatibility
         const capType = (pubData.capping_type && pubData.capping_type !== 'none') ? pubData.capping_type : null;
@@ -90,61 +101,96 @@ export class AssignmentService {
         const cappingBudgetDuration = capType === 'budget' ? capDuration : null;
         const cappingConversionsDuration = capType === 'conversion' ? capDuration : null;
 
-        // Generate stable public_assignment_id
-        const publicAssignmentId = await offerPublicIdService.generatePublicAssignmentId(tenantId);
-
-        // ✅ CRITICAL: Insert or update assignment with tenant_id
-        await pool.query(
-          `INSERT INTO publisher_offers (
-            publisher_id, offer_id, tenant_id, public_assignment_id, payout_override, 
-            conversion_approval_percentage,
-            capping_type, capping_duration, capping_action,
-            fallback_type, fallback_url, fallback_offer_id,
-            capping_budget_duration, capping_budget_amount,
-            capping_conversions_duration, capping_conversions_amount,
-            callback_url, destination_url,
-            notes, status, assigned_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
-          ON DUPLICATE KEY UPDATE 
-            payout_override = VALUES(payout_override),
-            conversion_approval_percentage = VALUES(conversion_approval_percentage),
-            capping_type = VALUES(capping_type),
-            capping_duration = VALUES(capping_duration),
-            capping_action = VALUES(capping_action),
-            fallback_type = VALUES(fallback_type),
-            fallback_url = VALUES(fallback_url),
-            fallback_offer_id = VALUES(fallback_offer_id),
-            capping_budget_duration = VALUES(capping_budget_duration),
-            capping_budget_amount = VALUES(capping_budget_amount),
-            capping_conversions_duration = VALUES(capping_conversions_duration),
-            capping_conversions_amount = VALUES(capping_conversions_amount),
-            callback_url = VALUES(callback_url),
-            destination_url = VALUES(destination_url),
-            notes = VALUES(notes),
-            status = VALUES(status)`,
-          [
-            publisher.id, // 🔥 Use resolved internal ID
-            offer.id,     // 🔥 Use resolved internal ID
-            tenantId,
-            publicAssignmentId,
+        if (existingAssignment?.id) {
+          const updateFields = [
+            'payout_override = ?',
+            'conversion_approval_percentage = ?',
+            'callback_url = ?',
+            'destination_url = ?',
+            'notes = ?',
+            'status = ?',
+          ];
+          const updateValues = [
             pubData.payout_override || null,
             pubData.conversion_approval_percentage || null,
-            capType,
-            capDuration,
-            capAction,
-            fallbackType,
-            fallbackUrl,
-            fallbackOfferId,
-            cappingBudgetDuration,
-            budgetAmount,
-            cappingConversionsDuration,
-            convAmount,
             callbackUrl,
             destinationUrl,
             pubData.notes || null,
             pubData.status || 'active',
-          ]
-        );
+          ];
+
+          // Existing assignment capping is overwritten only when the client sent capping fields.
+          if (cappingProvided) {
+            updateFields.push(
+              'capping_type = ?',
+              'capping_duration = ?',
+              'capping_action = ?',
+              'fallback_type = ?',
+              'fallback_url = ?',
+              'fallback_offer_id = ?',
+              'capping_budget_duration = ?',
+              'capping_budget_amount = ?',
+              'capping_conversions_duration = ?',
+              'capping_conversions_amount = ?'
+            );
+            updateValues.push(
+              capType,
+              capDuration,
+              capAction,
+              fallbackType,
+              fallbackUrl,
+              fallbackOfferId,
+              cappingBudgetDuration,
+              budgetAmount,
+              cappingConversionsDuration,
+              convAmount
+            );
+          }
+
+          updateValues.push(existingAssignment.id, tenantId);
+          await pool.query(
+            `UPDATE publisher_offers SET ${updateFields.join(', ')} WHERE id = ? AND tenant_id = ?`,
+            updateValues
+          );
+        } else {
+          // Generate stable public_assignment_id only for new rows.
+          const publicAssignmentId = await offerPublicIdService.generatePublicAssignmentId(tenantId);
+
+          await pool.query(
+            `INSERT INTO publisher_offers (
+              publisher_id, offer_id, tenant_id, public_assignment_id, payout_override, 
+              conversion_approval_percentage,
+              capping_type, capping_duration, capping_action,
+              fallback_type, fallback_url, fallback_offer_id,
+              capping_budget_duration, capping_budget_amount,
+              capping_conversions_duration, capping_conversions_amount,
+              callback_url, destination_url,
+              notes, status, assigned_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
+            [
+              publisher.id, // 🔥 Use resolved internal ID
+              offer.id,     // 🔥 Use resolved internal ID
+              tenantId,
+              publicAssignmentId,
+              pubData.payout_override || null,
+              pubData.conversion_approval_percentage || null,
+              capType,
+              capDuration,
+              capAction,
+              fallbackType,
+              fallbackUrl,
+              fallbackOfferId,
+              cappingBudgetDuration,
+              budgetAmount,
+              cappingConversionsDuration,
+              convAmount,
+              callbackUrl,
+              destinationUrl,
+              pubData.notes || null,
+              pubData.status || 'active',
+            ]
+          );
+        }
 
         // ✅ CRITICAL: Fetch the created/updated assignment with tenant_id filtering
         const [rows] = await pool.query(
@@ -212,40 +258,52 @@ export class AssignmentService {
     const destinationUrl = data.destination_url || data.offer_url || null; // Support legacy field name
     const callbackUrl = data.callback_url || null; // Store only if explicitly provided (override)
     //https://url.promotrking.com/landing/subscribe?partner=Pulp&service=MadFunny-or&clickId=<CLICK_ID>
-    // Generate stable public_assignment_id
-    const publicAssignmentId = await offerPublicIdService.generatePublicAssignmentId(tenantId);
-
-    // ✅ CRITICAL: Insert with tenant_id
-    // Prepare capping data (legacy createSingle usually receives explicit fields or old structure, assume old structure for now or map if needed)
-    // If strict new structure, map it. If createSingle is legacy, keep as minimal.
-    // For now, let's just make it work with explicit fields if present, or legacy.
-
-    await pool.query(
-      `INSERT INTO publisher_offers (
-        publisher_id, offer_id, tenant_id, public_assignment_id, payout_override, cap_override, 
-        callback_url, destination_url,
-        notes, status, assigned_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
-      ON DUPLICATE KEY UPDATE 
-        payout_override = VALUES(payout_override),
-        cap_override = VALUES(cap_override),
-        callback_url = VALUES(callback_url),
-        destination_url = VALUES(destination_url),
-        notes = VALUES(notes),
-        status = VALUES(status)`,
-      [
-        publisher.id,
-        offer.id,
-        tenantId,
-        publicAssignmentId,
-        data.payout_override || null,
-        data.cap_override || null,
-        callbackUrl,
-        destinationUrl,
-        data.notes || null,
-        data.status || 'active',
-      ]
+    const [existingRows] = await pool.query(
+      `SELECT id FROM publisher_offers
+       WHERE publisher_id = ? AND offer_id = ? AND tenant_id = ?
+       LIMIT 1`,
+      [publisher.id, offer.id, tenantId]
     );
+    const existingAssignment = Array.isArray(existingRows) ? existingRows[0] : existingRows;
+
+    if (existingAssignment?.id) {
+      await pool.query(
+        `UPDATE publisher_offers
+         SET payout_override = ?, cap_override = ?, callback_url = ?, destination_url = ?, notes = ?, status = ?
+         WHERE id = ? AND tenant_id = ?`,
+        [
+          data.payout_override || null,
+          data.cap_override || null,
+          callbackUrl,
+          destinationUrl,
+          data.notes || null,
+          data.status || 'active',
+          existingAssignment.id,
+          tenantId,
+        ]
+      );
+    } else {
+      const publicAssignmentId = await offerPublicIdService.generatePublicAssignmentId(tenantId);
+      await pool.query(
+        `INSERT INTO publisher_offers (
+          publisher_id, offer_id, tenant_id, public_assignment_id, payout_override, cap_override, 
+          callback_url, destination_url,
+          notes, status, assigned_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
+        [
+          publisher.id,
+          offer.id,
+          tenantId,
+          publicAssignmentId,
+          data.payout_override || null,
+          data.cap_override || null,
+          callbackUrl,
+          destinationUrl,
+          data.notes || null,
+          data.status || 'active',
+        ]
+      );
+    }
 
     // ✅ CRITICAL: Fetch with tenant_id filtering
     const [rows] = await pool.query(
