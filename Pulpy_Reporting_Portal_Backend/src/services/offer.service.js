@@ -229,6 +229,13 @@ class OfferService {
         throw err;
       }
 
+      if (data.fallback_offer_id) {
+        const resolvedFallbackId = await this.resolveFallbackOfferInternalId(data.fallback_offer_id, tenantId);
+        if (resolvedFallbackId) {
+          data.fallback_offer_id = resolvedFallbackId;
+        }
+      }
+
       // 🔥 NEW: Generate stable public_offer_id
       const publicOfferId = await offerPublicIdService.generatePublicOfferId(tenantId);
       logger.info(`Generated public_offer_id ${publicOfferId} for new offer in tenant ${tenantId}`);
@@ -425,6 +432,13 @@ class OfferService {
         throw err;
       }
 
+      if (data.fallback_offer_id) {
+        const resolvedFallbackId = await this.resolveFallbackOfferInternalId(data.fallback_offer_id, tenantId);
+        if (resolvedFallbackId) {
+          data.fallback_offer_id = resolvedFallbackId;
+        }
+      }
+
       // Pre-process capping_amount mapping for update
       if (data.capping_amount !== undefined) {
         if (data.capping_type === 'budget' || (data.capping_type === undefined && existingOffer.capping_type === 'budget')) {
@@ -575,6 +589,24 @@ class OfferService {
     }
   }
 
+  async resolveFallbackOfferInternalId(fallbackOfferId, tenantId) {
+    if (fallbackOfferId == null || fallbackOfferId === '' || !tenantId) return null;
+    const numericId = parseInt(fallbackOfferId, 10);
+    if (!Number.isInteger(numericId) || numericId < 1) return null;
+
+    const [internalRows] = await pool.query(
+      'SELECT id FROM offers WHERE tenant_id = ? AND id = ? LIMIT 1',
+      [tenantId, numericId]
+    );
+    if (internalRows?.[0]?.id) return internalRows[0].id;
+
+    const [publicRows] = await pool.query(
+      'SELECT id FROM offers WHERE tenant_id = ? AND public_offer_id = ? LIMIT 1',
+      [tenantId, numericId]
+    );
+    return publicRows?.[0]?.id ?? null;
+  }
+
   /**
    * Resolve public_offer_id to internal offer id only (no display_id fallback).
    * Use when filtering assignments by offer from detail page URL (public id).
@@ -694,7 +726,10 @@ class OfferService {
       }
 
       if (parsedOffer.fallback_offer_id) {
-        const fallbackOffer = await this.getOfferById(parsedOffer.fallback_offer_id, tenantId, true);
+        let fallbackOffer = await this.getOfferById(parsedOffer.fallback_offer_id, tenantId, true);
+        if (!fallbackOffer && tenantId) {
+          fallbackOffer = await this.getOfferById(parsedOffer.fallback_offer_id, tenantId);
+        }
         if (fallbackOffer) {
           parsedOffer.fallback_offer_name = fallbackOffer.name;
           parsedOffer.fallback_public_offer_id = fallbackOffer.public_offer_id;
@@ -736,6 +771,7 @@ class OfferService {
                 po.tenant_id, po.payout_override, po.cap_override, po.conversion_approval_percentage,
                 po.capping_type, po.capping_duration, po.capping_action,
                 po.fallback_type, po.fallback_url, po.fallback_offer_id,
+                fo.name AS fallback_offer_name, fo.public_offer_id AS fallback_public_offer_id,
                 po.capping_budget_duration, po.capping_budget_amount, po.capping_conversions_duration,
                 po.capping_conversions_amount, po.callback_url, po.destination_url, po.status,
                 po.assigned_at, po.updated_at, po.notes, po.public_assignment_id,
@@ -747,6 +783,7 @@ class OfferService {
                 p.status as publisher_status
          FROM publisher_offers po
          JOIN publishers p ON po.publisher_id = p.id
+         LEFT JOIN offers fo ON fo.id = po.fallback_offer_id
          WHERE po.offer_id = ?`;
       const params = [internalId];
 
@@ -786,6 +823,8 @@ class OfferService {
         fallback_type: assignment.fallback_type,
         fallback_url: assignment.fallback_url,
         fallback_offer_id: assignment.fallback_offer_id,
+        fallback_offer_name: assignment.fallback_offer_name || null,
+        fallback_public_offer_id: assignment.fallback_public_offer_id || null,
         capping_amount: (assignment.capping_type === 'budget' || (!assignment.capping_type && assignment.capping_budget_duration))
           ? assignment.capping_budget_amount
           : ((assignment.capping_type === 'conversion' || (!assignment.capping_type && assignment.capping_conversions_duration))

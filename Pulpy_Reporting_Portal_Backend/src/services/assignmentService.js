@@ -83,12 +83,15 @@ export class AssignmentService {
         const capAction = pubData.capping_action || 'stop';
         const capAmount = pubData.capping_amount || 0;
 
+        const fallbackProvided = pubData.fallback_type !== undefined
+          || pubData.fallback_url !== undefined
+          || pubData.fallback_offer_id !== undefined;
         const fallbackType = capAction === 'fallback' ? (pubData.fallback_type || null) : null;
         const fallbackUrl = capAction === 'fallback' && pubData.fallback_type === 'custom'
           ? (pubData.fallback_url || null)
           : null;
         const fallbackOfferId = capAction === 'fallback' && pubData.fallback_type === 'offer' && pubData.fallback_offer_id
-          ? parseInt(pubData.fallback_offer_id, 10)
+          ? await this.resolveFallbackOfferInternalId(pubData.fallback_offer_id, tenantId)
           : null;
 
         let budgetAmount = null;
@@ -120,14 +123,13 @@ export class AssignmentService {
           ];
 
           // Existing assignment capping is overwritten only when the client sent capping fields.
+          // Fallback destination is cleared only when the action is not fallback, or when the
+          // client actually sent fallback fields. A save that omits them keeps the current offer.
           if (cappingProvided) {
             updateFields.push(
               'capping_type = ?',
               'capping_duration = ?',
               'capping_action = ?',
-              'fallback_type = ?',
-              'fallback_url = ?',
-              'fallback_offer_id = ?',
               'capping_budget_duration = ?',
               'capping_budget_amount = ?',
               'capping_conversions_duration = ?',
@@ -137,14 +139,15 @@ export class AssignmentService {
               capType,
               capDuration,
               capAction,
-              fallbackType,
-              fallbackUrl,
-              fallbackOfferId,
               cappingBudgetDuration,
               budgetAmount,
               cappingConversionsDuration,
               convAmount
             );
+            if (capAction !== 'fallback' || fallbackProvided) {
+              updateFields.push('fallback_type = ?', 'fallback_url = ?', 'fallback_offer_id = ?');
+              updateValues.push(fallbackType, fallbackUrl, fallbackOfferId);
+            }
           }
 
           updateValues.push(existingAssignment.id, tenantId);
@@ -323,6 +326,24 @@ export class AssignmentService {
       await cacheService.invalidateAssignment(publisher.id, offer.id, tenantId);
     }
     return this.formatAssignment(assignment);
+  }
+
+  async resolveFallbackOfferInternalId(fallbackOfferId, tenantId) {
+    if (fallbackOfferId == null || fallbackOfferId === '' || !tenantId) return null;
+    const numericId = parseInt(fallbackOfferId, 10);
+    if (!Number.isInteger(numericId) || numericId < 1) return null;
+
+    const [internalRows] = await pool.query(
+      'SELECT id FROM offers WHERE tenant_id = ? AND id = ? LIMIT 1',
+      [tenantId, numericId]
+    );
+    if (internalRows?.[0]?.id) return internalRows[0].id;
+
+    const [publicRows] = await pool.query(
+      'SELECT id FROM offers WHERE tenant_id = ? AND public_offer_id = ? LIMIT 1',
+      [tenantId, numericId]
+    );
+    return publicRows?.[0]?.id ?? null;
   }
 
   formatAssignment(assignment) {
@@ -801,7 +822,10 @@ export class AssignmentService {
         }
         if (data.fallback_offer_id !== undefined) {
           updateFields.push('fallback_offer_id = ?');
-          updateValues.push(data.fallback_offer_id ?? null);
+          const resolvedFallbackId = data.fallback_offer_id == null
+            ? null
+            : await this.resolveFallbackOfferInternalId(data.fallback_offer_id, tenantId);
+          updateValues.push(resolvedFallbackId ?? data.fallback_offer_id ?? null);
         }
       }
 

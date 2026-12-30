@@ -11,6 +11,7 @@ import {
     useOfferPublisherStats,
 } from '../../hooks/queries/useOffersQuery';
 import EntityPicker from '../../components/SearchableSelect/EntityPicker';
+import AssignedOfferPicker from '../../components/SearchableSelect/AssignedOfferPicker';
 import { LIST_PAGE_SIZE } from '../../constants/listLimits';
 import {
     useCreateOrUpdateAssignments,
@@ -266,6 +267,11 @@ function OfferDetail() {
                 capping_duration: cappingDuration,
                 capping_amount: cappingType !== 'none' ? cappingAmount : '',
                 capping_action: assignment.capping_action || 'stop',
+                fallback_type: assignment.fallback_type || 'offer',
+                fallback_url: assignment.fallback_url || '',
+                fallback_offer_id: assignment.fallback_offer_id?.toString() || '',
+                fallback_offer_name: assignment.fallback_offer_name || '',
+                fallback_public_offer_id: assignment.fallback_public_offer_id || '',
                 callback_url: assignment.callback_url || '',
                 offer_url: assignment.destination_url || assignment.offer_url || '',
                 notes: assignment.notes || '',
@@ -1007,6 +1013,11 @@ function OfferDetail() {
                                     capping_duration: 'daily',
                                     capping_amount: '',
                                     capping_action: 'stop',
+                                    fallback_type: 'offer',
+                                    fallback_url: '',
+                                    fallback_offer_id: '',
+                                    fallback_offer_name: '',
+                                    fallback_public_offer_id: '',
                                     callback_url: '',
                                     offer_url: '',
                                     notes: '',
@@ -1172,7 +1183,29 @@ function OfferDetail() {
                                                         >
                                                             <option value="stop">Stop (Traffic Blocked)</option>
                                                             <option value="reject">Reject (Conversions Rejected)</option>
+                                                            <option value="fallback">Fallback (Redirect to offer)</option>
                                                         </select>
+                                                    </div>
+                                                )}
+                                                {assignment.capping_type !== 'none' && assignment.capping_action === 'fallback' && (
+                                                    <div className="form-group u-mt-10">
+                                                        <label className="form-label">Fallback Offer</label>
+                                                        <AssignedOfferPicker
+                                                            publisherId={assignment.publisher_id}
+                                                            excludeOfferId={offer?.id}
+                                                            value={assignment.fallback_offer_id}
+                                                            selectedLabel={assignment.fallback_public_offer_id
+                                                                ? `#${assignment.fallback_public_offer_id} — ${assignment.fallback_offer_name || 'Offer'}`
+                                                                : (assignment.fallback_offer_name || '')}
+                                                            onChange={(nextValue, picked) => {
+                                                                const updated = [...publisherAssignments];
+                                                                updated[index].fallback_type = 'offer';
+                                                                updated[index].fallback_offer_id = nextValue || '';
+                                                                updated[index].fallback_offer_name = picked?.offer_name || '';
+                                                                updated[index].fallback_public_offer_id = picked?.public_offer_id || '';
+                                                                setPublisherAssignments(updated);
+                                                            }}
+                                                        />
                                                     </div>
                                                 )}
                                             </div>
@@ -1385,6 +1418,15 @@ function OfferDetail() {
                                                 ? parseFloat(assignment.capping_amount)
                                                 : null,
                                             capping_action: assignment.capping_action,
+                                            fallback_type: assignment.capping_action === 'fallback' ? (assignment.fallback_type || 'offer') : null,
+                                            fallback_url: assignment.capping_action === 'fallback' && assignment.fallback_type === 'custom'
+                                                ? (assignment.fallback_url || null)
+                                                : null,
+                                            fallback_offer_id: assignment.capping_action === 'fallback'
+                                                && (assignment.fallback_type || 'offer') === 'offer'
+                                                && assignment.fallback_offer_id
+                                                ? parseInt(assignment.fallback_offer_id, 10)
+                                                : null,
                                             callback_url: assignment.callback_url || null,
                                             offer_url: assignment.offer_url || null,
                                             notes: assignment.notes || null,
